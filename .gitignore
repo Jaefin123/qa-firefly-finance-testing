@@ -1,0 +1,12 @@
+﻿# Rahasia & konfigurasi lokal
+.env
+.env.*
+*.env
+*.db.env
+*local.postman_environment.json
+
+# File sementara OS & editor
+Thumbs.db
+Desktop.ini
+.vscode/
+~$*

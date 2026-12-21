@@ -61,13 +61,13 @@ Dokumen ini menetapkan ruang lingkup, pendekatan, lingkungan uji, data awal, kri
 
 | Jenis Data | Nama | Nilai / Batas Awal | Tanggal Saldo Awal | Keterangan |
 | :--- | :--- | :--- | :--- | :--- |
-| Asset Account | `BCA Simulasi` | `IDR 1,000,000.00` | `2026-12-01` | Rekening bank utama uji |
+| Asset Account | `Bank Simulasi` | `IDR 1,000,000.00` | `2026-12-01` | Rekening bank utama uji |
 | Asset Account | `Dompet Tunai` | `IDR 200,000.00` | `2026-12-01` | Dompet kas uji |
 | Expense Account | `Toko Harian` | `IDR 0.00` | — | Tujuan transaksi pengeluaran |
 | Revenue Account | `Perusahaan Gaji Simulasi` | `IDR 0.00` | — | Sumber transaksi pemasukan |
 | Budget | `Kebutuhan Bulanan` | `IDR 500,000.00` | — | Batas Desember 2026 (`No auto-budget`) |
 
-*Catatan: dua akun bawaan hasil inisialisasi awal (`BCA Simulasi savings account` dan `Cash wallet`) bersaldo `IDR 0.00` dibiarkan tidak digunakan pada skenario aktif sehingga tidak memengaruhi total `Net worth`.*
+*Catatan: dua akun bawaan hasil inisialisasi awal (`Bank Simulasi savings account` dan `Cash wallet`) bersaldo `IDR 0.00` dibiarkan tidak digunakan pada skenario aktif sehingga tidak memengaruhi total `Net worth`.*
 
 ---
 

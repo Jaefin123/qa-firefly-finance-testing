@@ -1,0 +1,347 @@
+{
+  "info": {
+    "_postman_id": "15bf110d-3240-4983-97a3-0fc5065d7d89",
+    "name": "Firefly III QA",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "27196816"
+  },
+  "item": [
+    {
+      "name": "About",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200 OK\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Firefly III version is 6.7.21\", function () {",
+              "    const jsonData = pm.response.json();",
+              "    pm.expect(jsonData.data.version).to.eql(\"6.7.21\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{firefly_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/vnd.api+json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/v1/about",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "about"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "TC-API-02 Unauthorized",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 401 Unauthorized\", function () {",
+              "    pm.response.to.have.status(401);",
+              "});",
+              "",
+              "pm.test(\"Response contains Unauthenticated message\", function () {",
+              "    const jsonData = pm.response.json();",
+              "    pm.expect(jsonData.message).to.eql(\"Unauthenticated.\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{auth_secret_0eik}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/vnd.api+json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/v1/about",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "about"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Asset Accounts",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              ""
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{firefly_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/vnd.api+json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/v1/accounts?type=asset",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "accounts"
+          ],
+          "query": [
+            {
+              "key": "type",
+              "value": "asset"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "TC-API-04 Create Withdrawal",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{firefly_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/vnd.api+json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"error_if_duplicate_hash\": false,\r\n  \"apply_rules\": true,\r\n  \"fire_webhooks\": false,\r\n  \"transactions\": [\r\n    {\r\n      \"type\": \"withdrawal\",\r\n      \"date\": \"2026-12-18\",\r\n      \"amount\": \"10000.00\",\r\n      \"description\": \"TC-API-04 Kopi\",\r\n      \"source_name\": \"Bank Simulasi\",\r\n      \"destination_name\": \"Toko Harian\"\r\n    }\r\n  ]\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/transactions",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "transactions"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "TC-API-07 Decimal 3 Places",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{firefly_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/vnd.api+json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"error_if_duplicate_hash\": false,\r\n  \"apply_rules\": true,\r\n  \"fire_webhooks\": false,\r\n  \"transactions\": [\r\n    {\r\n      \"type\": \"withdrawal\",\r\n      \"date\": \"2026-12-18\",\r\n      \"amount\": \"1000.555\",\r\n      \"description\": \"TC-API-07 Decimal3\",\r\n      \"source_name\": \"Bank Simulasi\",\r\n      \"destination_name\": \"Toko Harian\"\r\n    }\r\n  ]\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/transactions",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "transactions"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "TC-API-05 Invalid Input",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{firefly_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/vnd.api+json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"error_if_duplicate_hash\": false,\r\n  \"apply_rules\": true,\r\n  \"fire_webhooks\": false,\r\n  \"transactions\": [\r\n    {\r\n      \"type\": \"\",\r\n      \"date\": \"2026-12-18\",\r\n      \"amount\": \"1000.000\", \r\n      \"description\": \"TC-API-05 Empty Type\",\r\n      \"source_name\": \"Bank Simulasi\",\r\n      \"destination_name\": \"Toko Harian\"\r\n    }\r\n  ]\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/transactions",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "transactions"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "TC-API-06 Not Found",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{firefly_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/vnd.api+json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/v1/transactions/999999",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "transactions",
+            "999999"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "auth_secret_0eik",
+      "secret": true
+    }
+  ]
+}
